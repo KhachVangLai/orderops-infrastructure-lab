@@ -2,13 +2,13 @@
 
 A personal lab for running a sales order service on **Rocky Linux 10.3**. The workload gives each operational check a business outcome. Can a user submit an order, can an operator trace a failure, and can a restored database reproduce the original order totals?
 
-[Incident evidence](docs/evidence/README.md) · [Installation and runbook](INSTALLATION.md)
+[Order workspace](docs/evidence/README.md#order-workspace) | [Incident evidence](docs/evidence/README.md) · [Installation and runbook](INSTALLATION.md)
 
 ## Operations dashboard
 
-[Read-only dashboard guide](docs/OPERATIONS.md) · [Application outage captured live](docs/evidence/operations-outage.png) · [Mobile view](docs/evidence/operations-390.png)
+[Read-only dashboard guide](docs/OPERATIONS.md) · [Isolated JVM outage](docs/evidence/operations-outage.png) · [Mobile view](docs/evidence/operations-390.png)
 
-![Live system sample after application recovery](docs/evidence/operations-1440.png)
+![English dashboard after recovery in the isolated lab](docs/evidence/operations-1440.png)
 
 The dashboard remains accessible through Nginx during a Java outage. It displays current service checks alongside historical alerts, database connections, resource usage, scheduled jobs, certificate expiry and the latest verified restore.
 

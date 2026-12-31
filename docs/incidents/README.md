@@ -22,7 +22,7 @@ Severity describes observed scope. S1 blocks a core workflow, S2 removes a prote
 3. **Handoff** includes ticket ID, priority, impact, observation time, failed check, redacted evidence, actions already taken and the requested decision. Assign the technical owner and agree on the next update with the business contact.
 4. **Closure** requires a successful check at the failing layer, evidence, restored temporary settings and a prevention action. In production also obtain functional confirmation from the affected team.
 
-[Dashboard during a repeat of INC-001](../evidence/operations-outage.png) · [Recovered service](../evidence/operations-1440.png) · [All console captures](../evidence/README.md)
+[Isolated JVM outage (INC-001 scenario)](../evidence/operations-outage.png) · [Recovered service](../evidence/operations-1440.png) · [All console captures](../evidence/README.md)
 
 ## Post-drill verification
 

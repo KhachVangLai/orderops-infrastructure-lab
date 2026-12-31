@@ -1,6 +1,6 @@
 # Operational evidence
 
-The captures come from the OrderOps lab on 31 December 2026. All times below use ICT (UTC+7). The screenshots preserve the original interface language and command output.
+The console captures and closure check date from 31 December 2026. The English browser screenshots date from 1 January 2027. Times use ICT (UTC+7) unless marked UTC.
 
 ## Console captures
 
@@ -23,9 +23,9 @@ VirtualBox captured the Rocky Linux console on tty3. Five images show repeat dri
 
 ![Order 10004 with its two line items and status history](ui-1440.png)
 
-Playwright ran headless Chromium on Windows. A Node HTTPS adapter verified the lab CA and forwarded requests to the deployed Nginx endpoint. Records came from the seed script and test transactions.
+Playwright ran headless Chromium on Windows. A Node HTTPS adapter verified the lab CA and forwarded requests to an isolated Nginx instance over an SSH tunnel. The workspace used a restored PostgreSQL database. Screenshots show the list before the write tests.
 
-- Tested pagination, search, filtering, adding and removing items, and creating, editing and deleting temporary customer and material records. Order 10004 remained available for inspection after completion.
+- Tested pagination, search, filtering, adding and removing items, and creating, editing and deleting temporary customer and material records. Created order #10005 for VND 200, confirmed it, marked it delivered and completed it. Reloaded the page to check persistence.
 - Checked widths of 320, 390, 768, 1024, 1280 and 1440 pixels. No horizontal overflow appeared on the order list.
 - Automated axe-core checks with the `wcag2a`, `wcag2aa` and `wcag21aa` tags found no violations in the three captured list views. These checks did not cover every dialog or assistive technology.
 
