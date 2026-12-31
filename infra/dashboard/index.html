@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vận hành · OrderOps</title>
+<link rel="stylesheet" href="ops.css">
+<script defer src="ops.js"></script>
+<body>
+<header><div class="wrap row"><a href="/" class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36"><path fill="currentColor" d="M1 10 18 1l17 9-17 9zM1 14l15 8v14L1 28zm34 0v14l-15 8V22z"/></svg>OrderOps</a>
+<a href="/">← Đơn hàng</a><a href="/swagger-ui/index.html">Swagger API</a></div></header>
+<main class="wrap">
+<div class="row title"><div><small>ORDEROPS.LAB &nbsp; / &nbsp; ROCKY LINUX 10</small>
+<h1>Vận hành hệ thống</h1></div>
+<div class="refresh"><span id="time"></span><button id="reload">Tải lại</button></div></div>
+<p role="status" id="note">Đang lấy dữ liệu…</p>
+<section aria-label="Dịch vụ" id="services"></section>
+<div class="grid"><section><h2>Tài nguyên</h2><div id="resources"></div></section>
+<section><h2>PostgreSQL</h2><div id="database"></div></section>
+<section><h2>Khôi phục &amp; TLS</h2><div id="backup"></div></section></div>
+<div class="lower"><section><h2>Lịch tác vụ</h2><div id="jobs"></div><p>Giờ Việt Nam · Lần chạy gần nhất tính từ khi khởi động máy.</p></section>
+<section><h2>Cảnh báo gần đây</h2><div id="alerts"></div><p>Tối đa 5 lỗi từ các script OrderOps trong phiên khởi động này.</p></section></div>
+<footer>Chỉ đọc · Lấy mẫu mỗi 30 giây · Số liệu tại thời điểm hiển thị</footer>
+</main></body></html>

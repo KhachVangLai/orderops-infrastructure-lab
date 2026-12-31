@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrderOps · Đơn hàng</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/orders.js"></script>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header><div class="wrap bar">
+<a href="#orders" class="brand"><svg aria-hidden="true" width="35" height="35" viewBox="0 0 36 36"><path fill="currentColor" d="M1 10 18 1l17 9-17 9zM1 14l15 8v14L1 28zm34 0v14l-15 8V22z"/></svg>OrderOps</a>
+<nav aria-label="Quản lý"><a href="#orders">Đơn hàng</a><a href="#customers">Khách hàng</a><a href="#materials">Vật tư</a></nav>
+<a class="api" href="/ops/">Vận hành <span aria-hidden="true">↗</span></a>
+<a class="api" href="/swagger-ui/index.html">Swagger API <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main" class="wrap">
+<div class="heading"><h1>Đơn hàng</h1><button class="primary" id="create">Tạo đơn hàng</button></div>
+<p id="notice" role="status"></p>
+<div class="layout">
+<section aria-label="Danh sách">
+<div class="tools">
+<label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="query" type="search" maxlength="120" aria-label="Tìm kiếm"></label>
+<select id="filter" aria-label="Lọc trạng thái"></select>
+<button id="refresh" title="Tải lại" aria-label="Tải lại"><svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button>
+</div>
+<div id="list"></div>
+<div class="pages"><span id="count" aria-live="polite"></span><button aria-label="Trang trước" id="prev">←</button><button aria-label="Trang sau" id="next">→</button></div>
+</section>
+<aside id="detail" tabindex="-1" aria-label="Chi tiết"></aside>
+</div></main>
+<dialog aria-labelledby="formTitle"><form id="editor">
+<div class="bar"><h2 id="formTitle"></h2><button type="button" aria-label="Đóng" id="close">×</button></div>
+<div id="fields"></div><p role="alert" id="error"></p>
+<div class="bar"><button type="button" id="cancel">Quay lại</button><button class="primary" id="save">Lưu</button></div>
+</form></dialog>
+</body></html>

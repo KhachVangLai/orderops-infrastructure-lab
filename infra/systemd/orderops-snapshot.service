@@ -1,0 +1,13 @@
+[Unit]
+Description=Collect sanitized OrderOps metrics for Nginx
+After=nginx.service postgresql.service
+[Service]
+Type=oneshot
+Environment=LC_ALL=C
+ExecStart=/usr/bin/python3 -I /opt/orderops/scripts/snapshot.py
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/www/orderops-ops
+ProtectHome=yes
+NoNewPrivileges=yes
+TimeoutStartSec=45

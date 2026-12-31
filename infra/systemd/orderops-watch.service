@@ -1,0 +1,5 @@
+[Unit]
+Description=OrderOps monitoring
+[Service]
+Type=oneshot
+ExecStart=/opt/orderops/scripts/health-check.sh
