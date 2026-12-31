@@ -2,7 +2,7 @@
 
 A personal lab for running a sales order service on **Rocky Linux 10.3**. The workload gives each operational check a business outcome. Can a user submit an order, can an operator trace a failure, and can a restored database reproduce the original order totals?
 
-[Incident evidence](docs/evidence/README.md) · [Operations guide](docs/OPERATIONS.md) · [Vietnamese setup and runbook](README.vi.md)
+[Incident evidence](docs/evidence/README.md) · [Installation and runbook](INSTALLATION.md)
 
 ## Operations dashboard
 
@@ -26,7 +26,7 @@ On 31 December 2026, backup `20261231T105736Z` restored into a new PostgreSQL da
 | Off-VM copy | Windows Task Scheduler exit 0, both SHA-256 checks passed |
 | Application tests | 7 passed, covering order rules, transaction rollback and filtered queries |
 
-These measurements include database creation and `pg_restore` only. They exclude incident detection, infrastructure recovery, integrity checks and returning users to service.
+The timing measurements include database creation and `pg_restore` only. They exclude incident detection, infrastructure recovery, integrity checks and returning users to service.
 
 ## How it works
 
@@ -57,20 +57,20 @@ flowchart LR
 
 [L1/L2 register and escalation policy](docs/incidents/README.md) · [Live closure checks](docs/evidence/closure.png)
 
-Each drill ran on the lab VM. Reports include timestamped transcripts and console evidence. Operator identifiers are redacted. INC-004 uses a console replay of the first transcript.
+Each report pairs the first exercise transcript with [console evidence](docs/evidence/README.md) and proposed escalation criteria.
 
 | Report | User impact | Decisive observation | Recovery |
 | --- | --- | --- | --- |
 | [INC-001](docs/incidents/INC-001.md) | API unavailable | Nginx logged a refused upstream connection | Restarted Java and waited for HTTPS 200 |
 | [INC-002](docs/incidents/INC-002.md) | Order submission failed | PostgreSQL stopped responding while Java stayed active | Restored database access and submitted the same payload |
-| [INC-003](docs/incidents/INC-003.md) | TLS clients rejected the site | Certificate SAN named another host | Restored the matching certificate and verified trust |
+| [INC-003](docs/incidents/INC-003.md) | TLS clients rejected the site | Certificate SAN named another host | Reissued the certificate and verified trust |
 | [INC-004](docs/incidents/INC-004.md) | Scheduled recovery point missed | Backup account lacked write access | Repaired permissions and verified a fresh restore |
 | [INC-005](docs/incidents/INC-005.md) | Test volume rejected writes | Loopback full, root filesystem at 11% | Freed test blocks and verified read-back |
 | [INC-006](docs/incidents/INC-006.md) | Release returned 502 | Java was healthy on 8081 while Nginx used 8080 | Rolled back the JAR and checked HTTPS |
 
 ## Reproduce the checks
 
-Use JDK 21 and the Maven wrapper for the local tests. The remaining commands assume the [prepared lab VM](README.vi.md) with its private CA and local hostname.
+Use JDK 21 and the Maven wrapper for the local tests. The remaining commands assume the [prepared lab VM](INSTALLATION.md) with its private CA and local hostname.
 
 ```bash
 (cd app && ./mvnw test)

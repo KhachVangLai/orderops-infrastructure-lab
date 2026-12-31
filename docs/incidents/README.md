@@ -11,7 +11,7 @@ Six controlled exercises on 31 December 2026. Impact, priority and support owner
 | [INC-005 · Isolated test volume full](INC-005.md) | S3 | P3 | 17:36:35 | 17:36:35 | Linux / storage operations |
 | [INC-006 · Unhealthy application release](INC-006.md) | S1 | P1 | 17:35:39 | 17:35:59 | Release / application operations |
 
-All six drills were resolved. Times are ICT (UTC+7) from the first run. The failure column uses the first recorded failing probe or journal event. Recovery uses the successful check timestamp. Some curl times mark the start of a successful request. Do not derive an SLA, outage duration or MTTR from these samples. Screenshots in the reports belong to repeat runs.
+All six drills were resolved. Times are ICT (UTC+7) from the first run. The first observation uses the first recorded failing probe or journal event. Recovery uses the successful check timestamp. Some curl times mark the start of a successful request. Do not derive an SLA, outage duration or MTTR from these samples. Five console images show repeat exercises. INC-004 displays a redacted replay of the first transcript. Shell traces may omit redirections and should not be executed as scripts.
 
 ## Triage policy
 
@@ -26,4 +26,4 @@ Severity describes observed scope. S1 blocks a core workflow, S2 removes a prote
 
 ## Post-drill verification
 
-[Live console, 18:16:17–20 ICT](../evidence/closure.png). The post-deployment checks read both recovery orders, verified TLS and application readiness, restored backup 20261231T111311Z in 1,043 ms with no orphan records, checked host storage and identified the current release. This is a later service check. The original JAR rollback and loopback cleanup are documented in their individual reports.
+[Live console, 18:16:17–20 ICT](../evidence/closure.png). The post-deployment checks read both recovery orders, verified TLS and application readiness, restored backup 20261231T111311Z in 1,043 ms with no orphan records, checked host storage and identified the current release. This is a later service check. See [INC-006](INC-006.md) for the original rollback and [INC-005](INC-005.md) for loopback cleanup.

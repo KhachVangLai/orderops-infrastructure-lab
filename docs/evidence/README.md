@@ -1,37 +1,36 @@
-# Bằng chứng OrderOps · 31/12/2026 · UTC+7
+# Operational evidence
 
-## Sáu sự cố trên VM
+The captures come from the OrderOps lab on 31 December 2026. All times below use ICT (UTC+7). The screenshots preserve the original interface language and command output.
 
-Ảnh VirtualBox chụp console tty3 khi diễn tập lại. Ngoại lệ là ảnh INC-004, chụp khi hiển thị lại transcript lần đầu đã ẩn tên nhóm. Các hàm health và post kiểm tra HTTPS qua CA lab.
+## Console captures
 
-| Hồ sơ | Ảnh console | Dấu hiệu và kết quả |
-|---|---|---|
-| [INC-001](../incidents/INC-001.md) | [17:52:30–39](INC-001.png) | JVM dừng, upstream refused, 502 → 200 |
-| [INC-002](../incidents/INC-002.md) | [17:51:18–24](INC-002.png) | PostgreSQL dừng, POST 500 → 200, đơn 10003 |
-| [INC-003](../incidents/INC-003.md) | [17:51:26–28](INC-003.png) | SAN wrong.lab, curl 60 → SAN đúng, 200 |
-| [INC-004](../incidents/INC-004.md) | [17:30:29–36 · transcript](INC-004.png) | Timer gặp Permission denied, khôi phục quyền và restore 258 ms |
-| [INC-005](../incidents/INC-005.md) | [17:51:40–41](INC-005.png) | Loopback 100% → 1%, ổ gốc 11% |
-| [INC-006](../incidents/INC-006.md) | [17:51:43–17:52:19](INC-006.png) | JAR chạy port 8081, rollback đúng đường dẫn ban đầu, 200 |
+VirtualBox captured the Rocky Linux console on tty3. Five images show repeat drills. INC-004 shows a replay of the first transcript with the operator group redacted. The shell helpers `health` and `post` use the lab CA to call `GET /actuator/health` and `POST /orders` over HTTPS.
 
-## Giao diện
+| Report | Console image | What to check |
+| --- | --- | --- |
+| [INC-001](../incidents/INC-001.md) | [17:52:30–17:52:39](INC-001.png) | Upstream connection refusal, then HTTP 200 |
+| [INC-002](../incidents/INC-002.md) | [17:51:18–17:51:24](INC-002.png) | Failed database connection, then order 10003 |
+| [INC-003](../incidents/INC-003.md) | [17:51:26–17:51:28](INC-003.png) | Wrong DNS SAN replaced by the expected hostname |
+| [INC-004](../incidents/INC-004.md) | [17:30:29–17:30:36 · replay](INC-004.png) | Permission failure followed by a verified 258 ms restore |
+| [INC-005](../incidents/INC-005.md) | [17:51:40–17:51:41](INC-005.png) | Loopback usage fell from 100% to 1% while root stayed at 11% |
+| [INC-006](../incidents/INC-006.md) | [17:51:43–17:52:19](INC-006.png) | Healthy listener on the wrong port and restoration of the previous JAR |
 
-Ảnh toàn trang của ứng dụng đã triển khai. Playwright chạy Chromium headless trên Windows, chuyển yêu cầu tới Nginx qua HTTPS bằng Node với CA lab. Không dùng dữ liệu giả lập trong trình duyệt. Các bản ghi do script seed và các lần kiểm thử tạo ra.
+[Incident register and triage policy](../incidents/README.md) · [Post-deployment checks at 18:16](closure.png)
 
-[Desktop sáng](ui-1440.png) · [Desktop tối](ui-1280.png) · [Điện thoại](ui-390.png)
+## Order workspace
 
-![Danh sách và lịch sử đơn 10004](ui-1440.png)
+[Desktop, light](ui-1440.png) · [Desktop, dark](ui-1280.png) · [Phone viewport](ui-390.png)
 
-### Kiểm thử giao diện
+![Order 10004 with its two line items and status history](ui-1440.png)
 
-Thiết kế tham khảo cách lọc danh sách của [Vantra trên Awwwards](https://www.awwwards.com/sites/vantra-featured-template).
+Playwright ran headless Chromium on Windows. A Node HTTPS adapter verified the lab CA and forwarded requests to the deployed Nginx endpoint. Records came from the seed script and test transactions.
 
-- Bỏ các thành phần trang quảng cáo, biểu đồ và KPI không phục vụ thao tác. Dùng mã đơn thật, tổng tiền, thời điểm và lịch sử làm trọng tâm.
-- Trạng thái có nhãn chữ, các nút có tên truy cập, hộp thoại có nút quay lại, hỗ trợ Escape và focus bàn phím. Chuyển trạng thái phải xác nhận.
-- Kiểm tra 320, 390, 768, 1024, 1280 và 1440 px. Không thấy tràn ngang ở trang danh sách. axe-core không báo vi phạm theo các tag wcag2a, wcag2aa, wcag21aa trên ba ảnh giao diện chính. Kết quả này chưa bao phủ mọi hộp thoại hoặc mọi công nghệ hỗ trợ.
-- Kiểm thử chuyển trang, tìm kiếm, lọc, thêm và bỏ dòng, tạo/sửa/xóa khách và vật tư thử, đặt đơn 10004 rồi hoàn tất. Các bản ghi danh mục thử đã xóa, đơn được giữ lại để đối chiếu.
+- Tested pagination, search, filtering, adding and removing items, and creating, editing and deleting temporary customer and material records. Order 10004 remained available for inspection after completion.
+- Checked widths of 320, 390, 768, 1024, 1280 and 1440 pixels. No horizontal overflow appeared on the order list.
+- Automated axe-core checks with the `wcag2a`, `wcag2aa` and `wcag21aa` tags found no violations in the three captured list views. These checks did not cover every dialog or assistive technology.
 
-## Rà soát và dashboard
+The filterable list design draws on [Vantra on Awwwards](https://www.awwwards.com/sites/vantra-featured-template).
 
-[Dashboard bình thường](operations-1440.png) · [Màn hình nhỏ](operations-390.png) · [Khi JVM dừng](operations-outage.png) · [Phương pháp kiểm tra](../OPERATIONS.md)
+## Operations dashboard
 
-[Kiểm tra phục hồi lúc 18:16](closure.png) · [Sổ phân loại và quy tắc chuyển cấp](../incidents/README.md). Đây là kiểm tra sau nâng cấp, không phải một lần gây lại cả sáu lỗi.
+[Recovered services](operations-1440.png) · [Phone viewport](operations-390.png) · [JVM outage](operations-outage.png) · [Test conditions](../OPERATIONS.md)
